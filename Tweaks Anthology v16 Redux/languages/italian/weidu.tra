@@ -277,7 +277,8 @@ I messaggi di disinstallazione sopra riportati sono normali e previsti.
 
 @125600 = ~Sposta gli NPC in posizioni convenienti: sposta Viconia sulla Strada Sud di Beregost~
 
-@125700 = ~Sposta gli NPC in posizioni convenienti: sposta Alora, Eldoth, Quayle, Shar-Teel, Tiax, and Viconia~
+@125700 = ~Sposta gli NPC in posizioni convenienti: sposta Ajantis, Alora, Eldoth, Quayle, Shar-Teel, Tiax e Viconia~
+@125800 = ~Sposta gli NPC in posizioni convenienti: sposta Ajantis alla Locanda del Braccio Amico~
 
 @126000 = ~Aggiustamenti dei bardi alla reputazione~
 
@@ -384,6 +385,8 @@ I messaggi di disinstallazione sopra riportati sono normali e previsti.
 @221000 = ~Ripristina la Maestria Superiore secondo le regole di AD&D (Baldurdash)~
 @221001 = ~Modifica i bonus della Maestria Superiore~
 @221100 = ~Regole di BG2 per Maestria Superiore~
+@221200 = ~Bonus della Maestria Superiore secondo le regole delle Enhanced Edition~
+@221300 = ~Bonus della Maestria Superiore secondo le regole di Icewind Dale~
 
 @222000 = ~Imposta a zero il peso delle armi magiche~
 
@@ -531,6 +534,8 @@ I messaggi di disinstallazione sopra riportati sono normali e previsti.
 @273900 = ~Usa le modifiche alla progressione di livello del druido BG/BG2 con la tabella degli incantesimi per chierico non nerfata [Blucher]~
 
 @274000 = ~Consenti ai mutaforma di indossare armature ma impedisci la mutazione mentre le indossi~
+
+@278000 = ~Libertà d'azione secondo le regole PnP~
 
 /////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\
 /////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\
@@ -794,6 +799,14 @@ Usa opzioni di Baldur.lua:           a7_interval_ini
 @349600 = ~Inizio di Shadows of Amn migliore: aggiungi gli oggetti di Drizzt~
 @349700 = ~Inizio di Shadows of Amn migliore: aggiungi il mantello di Balduran~
 
+@350000 = ~Le creature evocate rivelano la mappa attraverso la nebbia di guerra~
+
+@351000 = ~Aggiungi la merce speciale di Ribald al suo assortimento normale~
+
+@353000 = ~Importa sempre gli oggetti di Siege of Dragonspear~
+@353001 = ~Importa tutti gli oggetti tranne Voidhammer +3~
+@353100 = ~Importa tutti gli oggetti tranne Voidsword +3~
+
 /////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\
 /////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\
 /////                                                  \\\\\
@@ -968,3 +981,5 @@ Usa opzioni di Baldur.lua:           a7_interval_ini
 @634000 = "Aggiungi talento di classe Compagno Animale per gli Addestratori di Animali [Luke (EEex)]"
 
 @635000 = "Aggiungi talento di classe Opportunista per i Ladri di allineamento Caotico [Luke (EEex)]"
+
+@636000 = "Aggiungi il talento razziale Apprendimento Rapido per gli Umani [Luke]"

@@ -8,6 +8,12 @@ Extract the **Tweaks Anthology v16 Redux** folder and **setup-Tweaks Anthology v
 
 Uninstall the original Anthology, Custom Lite, or an earlier Redux package with its original installer before replacing it. Mods that detect the original installer filename may need compatibility updates.
 
+## Redux 1.0.2
+
+- Fixes batch installation on case-sensitive Linux filesystems.
+- Preserves fixed movement bonuses under PnP Free Action when BG walking speeds is installed afterward.
+- Translates missing installer options and Ribald's special-stock dialogue into Italian.
+
 ## Redux 1.0.1
 
 - Restores the interactions between Grandmastery and Specialization APR, druid progression and delayed HLAs, PnP Free Action and the original BG walking speeds, and Shapeshifter Rebalancing and armor restrictions.

@@ -73,7 +73,8 @@ COPY + ~.../blank~ ~%script_file%~
   WRITE_ASCIIE 0 ~%script%~ (len)
 
 ACTION_IF (is_unix) BEGIN
-  AT_NOW ~chmod +x "%script_file%"~
+  AT_NOW ~chmod +x "%script_file%"~ EXACT
+  AT_EXIT ~"%script_file%"~ EXACT
+END ELSE BEGIN
+  AT_EXIT ~"%script_file%"~
 END
-
-AT_EXIT ~"%script_file%"~
