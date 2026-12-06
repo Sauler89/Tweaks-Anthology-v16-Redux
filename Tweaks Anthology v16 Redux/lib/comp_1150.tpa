@@ -184,7 +184,7 @@ ACTION_IF lg OR ln OR le OR ng OR ne OR cg OR cn OR ce BEGIN // if any non-zero 
     
 END 
 
-ACTION_IF MOD_IS_INSTALLED ~cdtweaks.tp2~ ~2740~ BEGIN 
+ACTION_IF MOD_IS_INSTALLED ~Tweaks Anthology v16 Redux/setup-Tweaks Anthology v16 Redux.tp2~ ~2740~ BEGIN
 
   COPY_EXISTING ~wwwere.itm~   ~override~
                 ~wwweregr.itm~ ~override~

@@ -5,7 +5,7 @@ DRUID\1~
   PRETTY_PRINT_2DA
   BUT_ONLY
 
-ACTION_IF FILE_EXISTS_IN_GAME ~lunumab.2da~ AND !MOD_IS_INSTALLED ~cdtweaks.tp2~ 2080 THEN BEGIN // if not fixed level 21 HLAs
+ACTION_IF FILE_EXISTS_IN_GAME ~lunumab.2da~ AND !MOD_IS_INSTALLED ~Tweaks Anthology v16 Redux/setup-Tweaks Anthology v16 Redux.tp2~ 2080 THEN BEGIN // if not fixed level 21 HLAs
 
   COPY_EXISTING ~lunumab.2da~ ~override~
     PATCH_FOR_EACH prefix IN ~~ ~MULTI2~ ~FIGHTER_~ BEGIN 

@@ -4,9 +4,14 @@
 
 ## Install
 
-Download the [1.0 release](https://github.com/Sauler89/Tweaks-Anthology-v16-Redux/releases/tag/v1.0). Extract both the **Tweaks Anthology v16 Redux** folder and **setup-Tweaks Anthology v16 Redux.exe** into the game directory, next to `chitin.key`, then run the setup. The WeiDU executable is included only in the release ZIP; the repository contains the mod sources.
+Extract the **Tweaks Anthology v16 Redux** folder and **setup-Tweaks Anthology v16 Redux.exe** into the game directory, next to `chitin.key`, then run the setup. The repository contains the current mod sources. The [1.0 release](https://github.com/Sauler89/Tweaks-Anthology-v16-Redux/releases/tag/v1.0) includes the Windows WeiDU launcher, which can also be used with the current source folder.
 
 Uninstall the original Anthology, Custom Lite, or an earlier Redux package with its original installer before replacing it. Mods that detect the original installer filename may need compatibility updates.
+
+## Redux 1.0.1
+
+- Restores the interactions between Grandmastery and Specialization APR, druid progression and delayed HLAs, PnP Free Action and the original BG walking speeds, and Shapeshifter Rebalancing and armor restrictions.
+- Delays the first grant of the Auto-Haste control ability to reduce interference with game scripts. Credits to [Argent77](https://github.com/Gibberlings3/Tweaks-Anthology/pull/208).
 
 ## Redux 1.0
 

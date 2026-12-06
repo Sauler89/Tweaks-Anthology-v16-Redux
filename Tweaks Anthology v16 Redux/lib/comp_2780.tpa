@@ -84,7 +84,7 @@ INCLUDE ~weidu_external/Tweaks Anthology v16 Redux/free_action_arrays.tph~
 INCLUDE ~Tweaks Anthology v16 Redux/lib/cd_apply_batch.tph~  
 
 OUTER_SET nws = 9 // normal walking speed
-ACTION_IF original_bg1 OR original_iwd OR (MOD_IS_INSTALLED ~cdtweaks.tp2~ ~1210~) BEGIN
+ACTION_IF original_bg1 OR original_iwd OR (MOD_IS_INSTALLED ~Tweaks Anthology v16 Redux/setup-Tweaks Anthology v16 Redux.tp2~ ~1210~) BEGIN
   OUTER_SET nws = 7 // adjust for obg speeds
 END
 

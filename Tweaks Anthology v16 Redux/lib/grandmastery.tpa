@@ -17,7 +17,7 @@ DEFINE_ACTION_FUNCTION cdtweaks_grandmastery
     apr_5pip    = "-2" // +0.5 APR for oBG2; +1 APR for EEs; +1.5APR oBG and oIWD
 BEGIN     
 
-  ACTION_IF MOD_IS_INSTALLED ~cdtweaks.tp2~ ~2440~ BEGIN // APR bumps moved to CLABS
+  ACTION_IF MOD_IS_INSTALLED ~Tweaks Anthology v16 Redux/setup-Tweaks Anthology v16 Redux.tp2~ ~2440~ BEGIN // APR bumps moved to CLABS
     OUTER_SET apr_0pip_7  = 0
     OUTER_SET apr_0pip_13 = 0
     OUTER_SET apr_1pip_7  = apr_1pip

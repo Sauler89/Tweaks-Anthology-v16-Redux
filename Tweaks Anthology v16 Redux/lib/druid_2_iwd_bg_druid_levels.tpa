@@ -41,7 +41,7 @@ END
 
 ACTION_IF FILE_EXISTS_IN_GAME ~lunumab.2da~ THEN BEGIN
 
-  ACTION_IF MOD_IS_INSTALLED ~cdtweaks.tp2~ 2080 BEGIN // delay HLAs to level 21 
+  ACTION_IF MOD_IS_INSTALLED ~Tweaks Anthology v16 Redux/setup-Tweaks Anthology v16 Redux.tp2~ 2080 BEGIN // delay HLAs to level 21
     ACTION_IF hla_druid < 21 BEGIN OUTER_SET hla_druid = 21 END 
     ACTION_IF hla_multi < 21 BEGIN OUTER_SET hla_multi = 21 END 
   END   
