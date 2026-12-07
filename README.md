@@ -8,6 +8,11 @@ Extract the **Tweaks Anthology v16 Redux** folder and **setup-Tweaks Anthology v
 
 Uninstall the original Anthology, Custom Lite, or an earlier Redux package with its original installer before replacing it. Mods that detect the original installer filename may need compatibility updates.
 
+## Redux 1.0.3
+
+- Fixes the installation of early Cloakwood access and Coran's timer on the original BG1 engine.
+- Uses the selected interval save settings when creating Baldur.lua. Reinstalling the Customize option applies values explicitly set in the Redux configuration to an existing profile.
+
 ## Redux 1.0.2
 
 - Fixes batch installation on case-sensitive Linux filesystems.

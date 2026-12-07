@@ -54,6 +54,25 @@ BEGIN
 END
 
 
+// Update only settings explicitly supplied to the Customize component.
+DEFINE_ACTION_FUNCTION a7_write_interval_save_option
+INT_VAR
+  value = 0
+  apply_value = 0
+STR_VAR
+  option = ~~
+BEGIN
+  OUTER_TEXT_SPRINT profile ~%USER_DIRECTORY%/Baldur.lua~
+  OUTER_TEXT_SPRINT option_call ~^[ %TAB%]*SetPrivateProfileString[ %TAB%]*([ %TAB%]*['"]Script['"][ %TAB%]*,[ %TAB%]*['"]%option%['"][ %TAB%]*,~
+  ACTION_IF apply_value BEGIN
+    COPY + ~%profile%~ ~%profile%~
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~\(%option_call%\)[ %TAB%]*\(['"][-+]?[0-9]+['"]\|[-+]?[0-9]+\)\([ %TAB%]*)\)~ ~\1'%value%'\3~
+    BUT_ONLY
+  END
+  APPEND_OUTER + ~%profile%~ ~SetPrivateProfileString('Script','%option%','%value%')~ UNLESS ~%option_call%~
+END
+
+
 // Expand global game scripts to save game in fixed intervals
 DEFINE_ACTION_FUNCTION a7_append_script
 INT_VAR
@@ -64,6 +83,8 @@ INT_VAR
   count    = 1    // number of save slots to cycle through
   feedback = 1    // whether to display a feedback message in the combat log
   use_ini  = 1
+  apply_ini_enabled = 0
+  apply_ini_combat  = 0
 BEGIN
   OUTER_SET IS_EE20 = (VALID_SCRIPT_TRIGGERS ~INI("IntervalSaveEnabled",0)~ && FILE_EXISTS_IN_GAME ~savename.2da~) ? 1 : 0
 
@@ -88,16 +109,6 @@ BEGIN
   ACTION_IF (IS_EE20 && use_ini) BEGIN
     OUTER_TEXT_SPRINT IsIntervalSaveEnabled ~!INI("IntervalSaveEnabled",0)~
     OUTER_TEXT_SPRINT IsIntervalSaveCombat ~!INI("IntervalSaveCombat",0)~
-    ACTION_IF (FILE_EXISTS ~%USER_DIRECTORY%/Baldur.lua~) BEGIN
-      APPEND_OUTER + ~%USER_DIRECTORY%/Baldur.lua~ ~SetPrivateProfileString('Script','IntervalSaveEnabled','%enabled%')~ UNLESS ~IntervalSaveEnabled~
-      APPEND_OUTER + ~%USER_DIRECTORY%/Baldur.lua~ ~SetPrivateProfileString('Script','IntervalSaveCombat','%combat%')~ UNLESS ~IntervalSaveCombat~
-    END ELSE BEGIN
-<<<<<<<< .../inlined/a7-intervalsave-baldur.lua
-SetPrivateProfileString('Script','IntervalSaveEnabled','1')
-SetPrivateProfileString('Script','IntervalSaveCombat','0')
->>>>>>>>
-      COPY + ~.../inlined/a7-intervalsave-baldur.lua~ ~%USER_DIRECTORY%/Baldur.lua~
-    END
   END ELSE BEGIN
     OUTER_TEXT_SPRINT IsIntervalSaveEnabled ~!Global("A7-IntervalSaveEnabled","GLOBAL",0)~
     OUTER_TEXT_SPRINT IsIntervalSaveCombat ~!Global("A7-IntervalSaveCombat","GLOBAL",0)~
@@ -210,6 +221,25 @@ END
       END
     BUT_ONLY IF_EXISTS
   END
+
+  ACTION_IF (IS_EE20 && use_ini) BEGIN
+    ACTION_IF (FILE_EXISTS ~%USER_DIRECTORY%/Baldur.lua~) BEGIN
+      LAF a7_write_interval_save_option
+        INT_VAR value = enabled apply_value = apply_ini_enabled
+        STR_VAR option = ~IntervalSaveEnabled~
+      END
+      LAF a7_write_interval_save_option
+        INT_VAR value = combat apply_value = apply_ini_combat
+        STR_VAR option = ~IntervalSaveCombat~
+      END
+    END ELSE BEGIN
+<<<<<<<< .../inlined/a7-intervalsave-baldur.lua
+SetPrivateProfileString('Script','IntervalSaveEnabled','%enabled%')
+SetPrivateProfileString('Script','IntervalSaveCombat','%combat%')
+>>>>>>>>
+      COPY + ~.../inlined/a7-intervalsave-baldur.lua~ ~%USER_DIRECTORY%/Baldur.lua~ EVALUATE_BUFFER
+    END
+  END
 END
 
 
@@ -223,6 +253,8 @@ INT_VAR
   count       = 1     // number of saves to cycle through
   feedback    = 1     // whether to display a feedback message in the combat log
   use_ini     = 1     // whether to use Baldur.lua configuration options if available
+  apply_ini_enabled = 0
+  apply_ini_combat  = 0
 BEGIN
   // consistency checks
   OUTER_SET enabled = enabled ? 1 : 0
@@ -240,6 +272,6 @@ BEGIN
   END
 
   LAF a7_append_script
-    INT_VAR enabled combat interval slot count feedback use_ini
+    INT_VAR enabled combat interval slot count feedback use_ini apply_ini_enabled apply_ini_combat
   END
 END

@@ -34,7 +34,18 @@ COPY_EXISTING ~%BanditCamp_RaemonsTent_BCS%.bcs~ ~override~ // tutu, bgt, bg
   BUT_ONLY IF_EXISTS // obg doesn't have baldur.bcs
 
 // InParty(Myself) must run on Coran, before his existing quest-timeout blocks.
-// The timer resumes only after chapter 3 when he returns to Cloakwood.
 ACTION_IF FILE_EXISTS_IN_GAME ~%CORAN_BCS%.bcs~ BEGIN
+  // The original BG1 engine has no AreaCheck or OR triggers.
+  ACTION_IF original_bg1 BEGIN
+    OUTER_SPRINT coran_resume_triggers ~InParty("coran")~
+    EXTEND_TOP ~%CloakwoodLodge_BCS%.bcs~ ~Tweaks Anthology v16 Redux/baf/cloakwood_coran_resume.baf~ EVALUATE_BUFFER
+    EXTEND_TOP ~%CloakwoodNest_BCS%.bcs~ ~Tweaks Anthology v16 Redux/baf/cloakwood_coran_resume.baf~ EVALUATE_BUFFER
+  END ELSE BEGIN
+    OUTER_SPRINT coran_resume_triggers ~InParty(Myself)
+  OR(2)
+    AreaCheck("%CloakwoodLodge%")
+    AreaCheck("%CloakwoodNest%")~
+    EXTEND_TOP ~%CORAN_BCS%.bcs~ ~Tweaks Anthology v16 Redux/baf/cloakwood_coran_resume.baf~ EVALUATE_BUFFER
+  END
   EXTEND_TOP ~%CORAN_BCS%.bcs~ ~Tweaks Anthology v16 Redux/baf/cloakwood_coran.baf~ EVALUATE_BUFFER
 END

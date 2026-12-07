@@ -1,0 +1,10 @@
+IF
+  Global("CDResetCoranTimer","GLOBAL",1)
+  GlobalGT("Chapter","GLOBAL",3)
+  %coran_resume_triggers%
+THEN
+  RESPONSE #100
+    SetGlobal("CDResetCoranTimer","GLOBAL",2)
+    SetGlobalTimer("Coran","GLOBAL",57600) // original timer of eight days
+    Continue()
+END

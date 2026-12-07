@@ -12,6 +12,9 @@
 
 INCLUDE ~Tweaks Anthology v16 Redux/lib/interval_saves.tpa~
 
+OUTER_SET apply_ini_enabled = IS_AN_INT ~interval_save_enabled~
+OUTER_SET apply_ini_combat = IS_AN_INT ~interval_save_combat~
+
 ACTION_IF (NOT IS_AN_INT ~interval_save_enabled~) BEGIN OUTER_SET interval_save_enabled = 1 END
 ACTION_IF (NOT IS_AN_INT ~interval_save_delay~) BEGIN OUTER_SET interval_save_delay = 1800 END
 ACTION_IF (NOT IS_AN_INT ~interval_save_combat~) BEGIN OUTER_SET interval_save_combat = 0 END
@@ -62,4 +65,6 @@ LAF a7_auto_save
     count       = interval_save_count
     feedback    = interval_save_feedback
     use_ini     = interval_save_ini
+    apply_ini_enabled
+    apply_ini_combat
 END
